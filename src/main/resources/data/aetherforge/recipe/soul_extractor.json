@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "SCS",
+    "DBD"
+  ],
+  "key": {
+    "I": { "item": "aetherforge:aether_ingot" },
+    "H": { "item": "minecraft:iron_bars" },
+    "S": { "item": "aetherforge:soul_shard" },
+    "C": { "item": "minecraft:soul_lantern" },
+    "D": { "item": "minecraft:deepslate_bricks" },
+    "B": { "item": "minecraft:obsidian" }
+  },
+  "result": { "id": "aetherforge:soul_extractor", "count": 1 }
+}

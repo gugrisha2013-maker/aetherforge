@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "aetherforge:aether_crystal" },
+    { "item": "minecraft:soul_sand" }
+  ],
+  "result": { "id": "aetherforge:soul_shard", "count": 2 }
+}

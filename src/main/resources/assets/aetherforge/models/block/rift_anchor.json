@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "aetherforge:block/rift_anchor_side",
+    "top": "aetherforge:block/rift_anchor_top",
+    "bottom": "aetherforge:block/rift_anchor_top"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "aetherforge:block/aether_collector" }
+  }
+}

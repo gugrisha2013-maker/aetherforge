@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "aetherforge:aether_crystal" },
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:copper_ingot" }
+  ],
+  "result": { "id": "aetherforge:aether_ingot", "count": 2 }
+}

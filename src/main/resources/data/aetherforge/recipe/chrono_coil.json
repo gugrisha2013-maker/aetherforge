@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ICI",
+    "RXR",
+    "SBS"
+  ],
+  "key": {
+    "I": { "item": "aetherforge:aether_ingot" },
+    "C": { "item": "aetherforge:chrono_core" },
+    "R": { "item": "minecraft:redstone_block" },
+    "X": { "item": "minecraft:copper_block" },
+    "S": { "item": "minecraft:deepslate_bricks" },
+    "B": { "item": "aetherforge:aether_crystal" }
+  },
+  "result": { "id": "aetherforge:chrono_coil", "count": 1 }
+}

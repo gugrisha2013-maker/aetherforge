@@ -1,0 +1,43 @@
+{
+  "itemGroup.aetherforge": "AetherForge",
+
+  "block.aetherforge.aether_collector": "Эфирный Коллектор",
+  "block.aetherforge.aether_pylon": "Эфирный Пилон",
+  "block.aetherforge.runic_furnace": "Рунная Печь",
+  "block.aetherforge.soul_extractor": "Экстрактор Душ",
+  "block.aetherforge.chrono_coil": "Катушка Времени",
+  "block.aetherforge.rift_anchor": "Пространственный Разлом",
+  "block.aetherforge.aether_obelisk": "Защитный Обелиск",
+
+  "item.aetherforge.aether_crystal": "Эфирный кристалл",
+  "item.aetherforge.aether_ingot": "Эфирный слиток",
+  "item.aetherforge.soul_shard": "Осколок души",
+  "item.aetherforge.essence_fire": "Огненная эссенция",
+  "item.aetherforge.essence_storm": "Штормовая эссенция",
+  "item.aetherforge.essence_vital": "Живая эссенция",
+  "item.aetherforge.essence_void": "Пустотная эссенция",
+  "item.aetherforge.chrono_core": "Хроно-ядро",
+  "item.aetherforge.aether_staff": "Эфирный Посох",
+
+  "tooltip.aetherforge.staff_1": "ПКМ по блокам: связать лучом Эфира или пару Разломов",
+  "tooltip.aetherforge.staff_2": "Shift+ПКМ: статус узла | ПКМ в воздух: Эфирный луч",
+  "tooltip.aetherforge.staff_3": "ПКМ по мобу: Хроно-стазис (4 сек)",
+  "tooltip.aetherforge.staff_linking": "Выбран источник: %s",
+
+  "msg.aetherforge.node_status": "%s | Эфир: %s/%s | Связей: %s",
+  "msg.aetherforge.furnace_status": "Эфир: %s/%s | Вход: %s | Выход: %s (%s%%)",
+  "msg.aetherforge.extractor_status": "Эфир: %s/%s | Огонь:%s Шторм:%s Жизнь:%s Пустота:%s",
+  "msg.aetherforge.rift_status": "Эфир: %s/%s | Пара: %s",
+  "msg.aetherforge.link_started": "Выбран источник: %s",
+  "msg.aetherforge.link_cleared": "Привязка сброшена",
+  "msg.aetherforge.link_connected": "Связано с %s",
+  "msg.aetherforge.link_removed": "Связь с %s удалена",
+  "msg.aetherforge.link_invalid": "Некорректный источник",
+  "msg.aetherforge.link_too_far": "Слишком далеко! Максимум: %s блоков",
+  "msg.aetherforge.link_not_receiver": "Этот блок не принимает Эфир",
+  "msg.aetherforge.rift_linked": "Разломы связаны с %s",
+  "msg.aetherforge.rift_unlinked": "Этот Разлом ещё ни с чем не связан",
+  "msg.aetherforge.rift_no_aether": "Недостаточно Эфира (%s/%s)",
+  "msg.aetherforge.rift_missing": "Целевое измерение недоступно",
+  "msg.aetherforge.stasis_applied": "Хроно-стазис наложен!"
+}

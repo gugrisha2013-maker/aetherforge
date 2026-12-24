@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "CFC",
+    "SBS"
+  ],
+  "key": {
+    "I": { "item": "aetherforge:aether_ingot" },
+    "C": { "item": "aetherforge:aether_crystal" },
+    "F": { "item": "minecraft:blast_furnace" },
+    "S": { "item": "minecraft:deepslate_bricks" },
+    "B": { "item": "minecraft:blaze_powder" }
+  },
+  "result": { "id": "aetherforge:runic_furnace", "count": 1 }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "IAI",
+    "SFS"
+  ],
+  "key": {
+    "C": { "item": "aetherforge:aether_crystal" },
+    "I": { "item": "aetherforge:aether_ingot" },
+    "A": { "item": "minecraft:lightning_rod" },
+    "S": { "item": "minecraft:deepslate_bricks" },
+    "F": { "item": "minecraft:obsidian" }
+  },
+  "result": { "id": "aetherforge:aether_obelisk", "count": 1 }
+}

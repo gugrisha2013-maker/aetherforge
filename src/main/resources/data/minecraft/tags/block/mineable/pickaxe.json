@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "aetherforge:aether_collector",
+    "aetherforge:aether_pylon",
+    "aetherforge:runic_furnace",
+    "aetherforge:soul_extractor",
+    "aetherforge:chrono_coil",
+    "aetherforge:rift_anchor",
+    "aetherforge:aether_obelisk"
+  ]
+}

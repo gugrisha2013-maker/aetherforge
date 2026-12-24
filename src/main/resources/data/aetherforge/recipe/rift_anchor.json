@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OCO",
+    "EXE",
+    "OIO"
+  ],
+  "key": {
+    "O": { "item": "minecraft:crying_obsidian" },
+    "C": { "item": "aetherforge:chrono_core" },
+    "E": { "item": "minecraft:ender_pearl" },
+    "X": { "item": "aetherforge:aether_crystal" },
+    "I": { "item": "aetherforge:aether_ingot" }
+  },
+  "result": { "id": "aetherforge:rift_anchor", "count": 2 }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    " I ",
+    "SIS"
+  ],
+  "key": {
+    "C": { "item": "aetherforge:aether_crystal" },
+    "I": { "item": "aetherforge:aether_ingot" },
+    "S": { "item": "minecraft:deepslate_bricks" }
+  },
+  "result": { "id": "aetherforge:aether_pylon", "count": 2 }
+}

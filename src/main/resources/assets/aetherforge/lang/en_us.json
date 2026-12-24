@@ -1,0 +1,43 @@
+{
+  "itemGroup.aetherforge": "AetherForge",
+
+  "block.aetherforge.aether_collector": "Aether Collector",
+  "block.aetherforge.aether_pylon": "Aether Pylon",
+  "block.aetherforge.runic_furnace": "Runic Furnace",
+  "block.aetherforge.soul_extractor": "Soul Extractor",
+  "block.aetherforge.chrono_coil": "Chrono Coil",
+  "block.aetherforge.rift_anchor": "Rift Anchor",
+  "block.aetherforge.aether_obelisk": "Aether Obelisk",
+
+  "item.aetherforge.aether_crystal": "Aether Crystal",
+  "item.aetherforge.aether_ingot": "Aether Ingot",
+  "item.aetherforge.soul_shard": "Soul Shard",
+  "item.aetherforge.essence_fire": "Fire Essence",
+  "item.aetherforge.essence_storm": "Storm Essence",
+  "item.aetherforge.essence_vital": "Vital Essence",
+  "item.aetherforge.essence_void": "Void Essence",
+  "item.aetherforge.chrono_core": "Chrono Core",
+  "item.aetherforge.aether_staff": "Aether Staff",
+
+  "tooltip.aetherforge.staff_1": "RMB on nodes to link Aether beams or Rift Anchors",
+  "tooltip.aetherforge.staff_2": "Shift+RMB on a node to inspect status | RMB in air for Aether Bolt",
+  "tooltip.aetherforge.staff_3": "RMB on a mob to trigger Chrono Stasis (4s)",
+  "tooltip.aetherforge.staff_linking": "Linking from: %s",
+
+  "msg.aetherforge.node_status": "%s | Aether: %s/%s | Links: %s",
+  "msg.aetherforge.furnace_status": "Aether: %s/%s | In: %s | Out: %s (%s%%)",
+  "msg.aetherforge.extractor_status": "Aether: %s/%s | Fire:%s Storm:%s Vital:%s Void:%s",
+  "msg.aetherforge.rift_status": "Aether: %s/%s | Linked: %s",
+  "msg.aetherforge.link_started": "Selected source node at %s",
+  "msg.aetherforge.link_cleared": "Link selection cleared",
+  "msg.aetherforge.link_connected": "Linked to %s",
+  "msg.aetherforge.link_removed": "Unlinked %s",
+  "msg.aetherforge.link_invalid": "Invalid source node",
+  "msg.aetherforge.link_too_far": "Too far! Max range: %s blocks",
+  "msg.aetherforge.link_not_receiver": "That block cannot receive Aether",
+  "msg.aetherforge.rift_linked": "Rift Anchors paired with %s",
+  "msg.aetherforge.rift_unlinked": "This Rift Anchor is not linked yet",
+  "msg.aetherforge.rift_no_aether": "Not enough Aether (%s/%s)",
+  "msg.aetherforge.rift_missing": "Target dimension is unavailable",
+  "msg.aetherforge.stasis_applied": "Chrono Stasis applied!"
+}
