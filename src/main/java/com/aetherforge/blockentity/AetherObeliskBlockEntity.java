@@ -1,5 +1,6 @@
 package com.aetherforge.blockentity;
 
+import com.aetherforge.AetherConfig;
 import com.aetherforge.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -33,7 +34,7 @@ public class AetherObeliskBlockEntity extends AbstractAetherBlockEntity {
         if (be.tickCounter % 20 != 0) return;
         if (be.aether < SHOT_COST) return;
 
-        AABB box = new AABB(pos).inflate(RANGE);
+        AABB box = new AABB(pos).inflate(AetherConfig.OBELISK_RANGE.get());
         List<Monster> targets = serverLevel.getEntitiesOfClass(Monster.class, box, Monster::isAlive);
         if (targets.isEmpty()) return;
 
@@ -51,7 +52,7 @@ public class AetherObeliskBlockEntity extends AbstractAetherBlockEntity {
             serverLevel.sendParticles(ZAP_DUST, p.x, p.y, p.z, 1, 0.0, 0.0, 0.0, 0.0);
         }
 
-        target.hurt(serverLevel.damageSources().magic(), DAMAGE);
+        target.hurt(serverLevel.damageSources().magic(), AetherConfig.OBELISK_DAMAGE.get().floatValue());
         serverLevel.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.45f, 1.9f);
     }
 }

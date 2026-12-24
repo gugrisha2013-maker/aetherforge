@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" G ","GCG"," G "],"key":{"G":{"item":"minecraft:gold_ingot"},"C":{"item":"aetherforge:chrono_core"}},"result":{"id":"aetherforge:chrono_charm","count":1}}

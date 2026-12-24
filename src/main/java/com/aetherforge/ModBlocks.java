@@ -41,5 +41,27 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> AETHER_OBELISK = BLOCKS.register(
             "aether_obelisk", () -> new AetherObeliskBlock(machineProps(10)));
 
+    public static final DeferredBlock<Block> AETHER_BATTERY = BLOCKS.register(
+            "aether_battery", () -> new AetherBatteryBlock(machineProps(8)));
+
+    public static final DeferredBlock<Block> AETHER_INFUSER = BLOCKS.register(
+            "aether_infuser", () -> new AetherInfuserBlock(machineProps(10)));
+
+    public static final DeferredBlock<Block> AETHER_ORE = BLOCKS.register(
+            "aether_ore", () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(3.0f, 3.0f)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 6)));
+
+    public static final DeferredBlock<Block> DEEPSLATE_AETHER_ORE = BLOCKS.register(
+            "deepslate_aether_ore", () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .strength(4.5f, 3.0f)
+                    .sound(SoundType.DEEPSLATE)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 7)));
+
     private ModBlocks() {}
 }

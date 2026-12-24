@@ -17,6 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class SoulExtractorBlockEntity extends AbstractAetherBlockEntity {
     private int fireEssence = 0;
@@ -60,6 +61,51 @@ public class SoulExtractorBlockEntity extends AbstractAetherBlockEntity {
         if (fireEssence > 0) { fireEssence--; setChanged(); sync(); return new ItemStack(ModItems.ESSENCE_FIRE.get()); }
         if (vitalEssence > 0) { vitalEssence--; setChanged(); sync(); return new ItemStack(ModItems.ESSENCE_VITAL.get()); }
         return ItemStack.EMPTY;
+    }
+
+    public IItemHandler getItemHandler() {
+        return new IItemHandler() {
+            @Override public int getSlots() { return 4; }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return switch (slot) {
+                    case 0 -> fireEssence > 0 ? new ItemStack(ModItems.ESSENCE_FIRE.get(), Math.min(64, fireEssence)) : ItemStack.EMPTY;
+                    case 1 -> stormEssence > 0 ? new ItemStack(ModItems.ESSENCE_STORM.get(), Math.min(64, stormEssence)) : ItemStack.EMPTY;
+                    case 2 -> vitalEssence > 0 ? new ItemStack(ModItems.ESSENCE_VITAL.get(), Math.min(64, vitalEssence)) : ItemStack.EMPTY;
+                    case 3 -> voidEssence > 0 ? new ItemStack(ModItems.ESSENCE_VOID.get(), Math.min(64, voidEssence)) : ItemStack.EMPTY;
+                    default -> ItemStack.EMPTY;
+                };
+            }
+
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (amount <= 0) return ItemStack.EMPTY;
+                return switch (slot) {
+                    case 0 -> pull(fireEssence, amount, ModItems.ESSENCE_FIRE.get(), v -> fireEssence = v, simulate);
+                    case 1 -> pull(stormEssence, amount, ModItems.ESSENCE_STORM.get(), v -> stormEssence = v, simulate);
+                    case 2 -> pull(vitalEssence, amount, ModItems.ESSENCE_VITAL.get(), v -> vitalEssence = v, simulate);
+                    case 3 -> pull(voidEssence, amount, ModItems.ESSENCE_VOID.get(), v -> voidEssence = v, simulate);
+                    default -> ItemStack.EMPTY;
+                };
+            }
+
+            private ItemStack pull(int have, int req, Item item, java.util.function.IntConsumer setter, boolean simulate) {
+                if (have <= 0) return ItemStack.EMPTY;
+                int take = Math.min(have, Math.min(64, req));
+                if (!simulate) {
+                    setter.accept(have - take);
+                    setChanged();
+                    sync();
+                }
+                return new ItemStack(item, take);
+            }
+
+            @Override public int getSlotLimit(int slot) { return 64; }
+            @Override public boolean isItemValid(int slot, ItemStack stack) { return false; }
+        };
     }
 
     public void dropContents(Level level, BlockPos pos) {

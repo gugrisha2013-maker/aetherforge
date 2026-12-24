@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": { "id": "aetherforge:aether_crystal" },
+    "title": { "translate": "adv.aetherforge.root.title" },
+    "description": { "translate": "adv.aetherforge.root.desc" },
+    "background": "minecraft:textures/block/deepslate_bricks.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "aetherforge:aether_crystal" }] }
+    }
+  }
+}

@@ -38,5 +38,13 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("aether_obelisk",
                     () -> BlockEntityType.Builder.of(AetherObeliskBlockEntity::new, ModBlocks.AETHER_OBELISK.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AetherBatteryBlockEntity>> AETHER_BATTERY =
+            BLOCK_ENTITIES.register("aether_battery",
+                    () -> BlockEntityType.Builder.of(AetherBatteryBlockEntity::new, ModBlocks.AETHER_BATTERY.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AetherInfuserBlockEntity>> AETHER_INFUSER =
+            BLOCK_ENTITIES.register("aether_infuser",
+                    () -> BlockEntityType.Builder.of(AetherInfuserBlockEntity::new, ModBlocks.AETHER_INFUSER.get()).build(null));
+
     private ModBlockEntities() {}
 }

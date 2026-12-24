@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "aetherforge:block/aether_battery_side",
+    "top": "aetherforge:block/aether_battery_top",
+    "bottom": "aetherforge:block/aether_battery_top"
+  }
+}

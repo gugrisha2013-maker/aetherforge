@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["ICI","SAS","DDD"],"key":{"I":{"item":"aetherforge:aether_ingot"},"C":{"item":"aetherforge:aether_crystal"},"S":{"item":"aetherforge:soul_shard"},"A":{"item":"minecraft:amethyst_block"},"D":{"item":"minecraft:deepslate_bricks"}},"result":{"id":"aetherforge:aether_infuser","count":1}}

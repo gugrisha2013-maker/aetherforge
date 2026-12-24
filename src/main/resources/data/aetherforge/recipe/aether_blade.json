@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" C "," I "," S "],"key":{"C":{"item":"aetherforge:aether_crystal"},"I":{"item":"aetherforge:aether_ingot"},"S":{"item":"minecraft:stick"}},"result":{"id":"aetherforge:aether_blade","count":1}}

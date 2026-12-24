@@ -1,5 +1,6 @@
 package com.aetherforge.blockentity;
 
+import com.aetherforge.AetherConfig;
 import com.aetherforge.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -29,8 +30,9 @@ public class ChronoCoilBlockEntity extends AbstractAetherBlockEntity {
         if (be.tickCounter % 5 != 0) return;
         if (!be.consumeInternal(COST_PER_PULSE)) return;
 
-        BlockPos min = pos.offset(-RADIUS, -1, -RADIUS);
-        BlockPos max = pos.offset(RADIUS, 2, RADIUS);
+        int r = AetherConfig.CHRONO_RADIUS.get();
+        BlockPos min = pos.offset(-r, -1, -r);
+        BlockPos max = pos.offset(r, 2, r);
 
         for (BlockPos target : BlockPos.betweenClosed(min, max)) {
             if (target.equals(pos)) continue;

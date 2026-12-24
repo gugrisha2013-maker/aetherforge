@@ -1,0 +1,17 @@
+{
+  "parent": "aetherforge:root",
+  "display": {
+    "icon": { "id": "aetherforge:aether_collector" },
+    "title": { "translate": "adv.aetherforge.network.title" },
+    "description": { "translate": "adv.aetherforge.network.desc" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "aetherforge:aether_collector" }] }
+    }
+  }
+}

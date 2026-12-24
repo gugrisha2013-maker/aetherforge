@@ -1,0 +1,17 @@
+{
+  "parent": "aetherforge:chrono",
+  "display": {
+    "icon": { "id": "aetherforge:rift_anchor" },
+    "title": { "translate": "adv.aetherforge.rift.title" },
+    "description": { "translate": "adv.aetherforge.rift.desc" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "aetherforge:rift_anchor" }] }
+    }
+  }
+}

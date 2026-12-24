@@ -1,5 +1,6 @@
 package com.aetherforge.blockentity;
 
+import com.aetherforge.AetherConfig;
 import com.aetherforge.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,9 +19,9 @@ public class AetherCollectorBlockEntity extends AbstractAetherBlockEntity {
         if (!(level instanceof ServerLevel serverLevel)) return;
         be.tickCounter++;
 
-        int gen = 8; // Base Aether per tick
-        if (serverLevel.canSeeSky(pos.above())) gen += 6;
-        if (serverLevel.isNight()) gen += 8; // Stronger Aether flow under moonlight
+        int gen = AetherConfig.COLLECTOR_BASE_GEN.get(); // Base Aether per tick
+        if (serverLevel.canSeeSky(pos.above())) gen += AetherConfig.COLLECTOR_SKY_BONUS.get();
+        if (serverLevel.isNight()) gen += AetherConfig.COLLECTOR_NIGHT_BONUS.get(); // Stronger Aether flow under moonlight
         if (pos.getY() >= 90) gen += 4;
 
         // Bonus for nearby amethyst blocks/clusters

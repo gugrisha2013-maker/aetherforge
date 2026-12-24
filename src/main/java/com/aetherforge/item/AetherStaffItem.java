@@ -1,7 +1,10 @@
 package com.aetherforge.item;
 
+import com.aetherforge.ModBlocks;
 import com.aetherforge.blockentity.AbstractAetherBlockEntity;
 import com.aetherforge.blockentity.RiftAnchorBlockEntity;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -179,8 +182,34 @@ public class AetherStaffItem extends Item {
         if (level.isClientSide) return InteractionResultHolder.success(stack);
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.pass(stack);
 
-        // Fire an Aether beam ray up to 18 blocks
         ServerLevel serverLevel = (ServerLevel) level;
+
+        // Shift + RMB in air: Ore Ping (scan radius 10 for Aether/Diamond/Ancient Debris)
+        if (player.isShiftKeyDown()) {
+            BlockPos center = player.blockPosition();
+            int r = 10;
+            int found = 0;
+            for (BlockPos p : BlockPos.betweenClosed(center.offset(-r, -r, -r), center.offset(r, r, r))) {
+                BlockState s = serverLevel.getBlockState(p);
+                if (s.is(ModBlocks.AETHER_ORE.get()) || s.is(ModBlocks.DEEPSLATE_AETHER_ORE.get())
+                        || s.is(Blocks.DIAMOND_ORE) || s.is(Blocks.DEEPSLATE_DIAMOND_ORE)
+                        || s.is(Blocks.ANCIENT_DEBRIS)) {
+                    found++;
+                    if (found <= 12) {
+                        Vec3 dirToOre = Vec3.atCenterOf(p).subtract(player.getEyePosition()).normalize();
+                        Vec3 marker = player.getEyePosition().add(dirToOre.scale(2.6));
+                        serverLevel.sendParticles(STASIS_DUST, marker.x, marker.y, marker.z, 4, 0.05, 0.05, 0.05, 0.01);
+                    }
+                }
+            }
+            player.displayClientMessage(Component.translatable("msg.aetherforge.ore_ping", found)
+                    .withStyle(found > 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY), true);
+            level.playSound(null, center, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, found > 0 ? 1.7f : 0.8f);
+            player.getCooldowns().addCooldown(this, 40);
+            return InteractionResultHolder.success(stack);
+        }
+
+        // Fire an Aether beam ray up to 18 blocks
         Vec3 start = player.getEyePosition();
         Vec3 dir = player.getLookAngle();
         double maxDist = 18.0;

@@ -1,12 +1,13 @@
-{
-  "replace": false,
-  "values": [
+{"replace":false,"values":[
     "aetherforge:aether_collector",
     "aetherforge:aether_pylon",
+    "aetherforge:aether_battery",
+    "aetherforge:aether_infuser",
     "aetherforge:runic_furnace",
     "aetherforge:soul_extractor",
     "aetherforge:chrono_coil",
     "aetherforge:rift_anchor",
-    "aetherforge:aether_obelisk"
-  ]
-}
+    "aetherforge:aether_obelisk",
+    "aetherforge:aether_ore",
+    "aetherforge:deepslate_aether_ore"
+]}

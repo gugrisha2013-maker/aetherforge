@@ -1,7 +1,9 @@
 package com.aetherforge.blockentity;
 
+import com.aetherforge.AetherConfig;
 import com.aetherforge.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -18,7 +20,9 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 
+import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class RunicFurnaceBlockEntity extends AbstractAetherBlockEntity {
@@ -78,6 +82,62 @@ public class RunicFurnaceBlockEntity extends AbstractAetherBlockEntity {
         return stack.is(Items.RAW_IRON) || stack.is(Items.RAW_GOLD) || stack.is(Items.RAW_COPPER);
     }
 
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        final boolean outputOnly = (side == Direction.DOWN);
+        return new IItemHandler() {
+            @Override
+            public int getSlots() { return 2; }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return slot == 0 ? input : output;
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (outputOnly || slot != 0 || stack.isEmpty()) return stack;
+                if (input.isEmpty()) {
+                    if (!simulate) {
+                        input = stack.copy();
+                        progress = 0;
+                        setChanged();
+                        sync();
+                    }
+                    return ItemStack.EMPTY;
+                }
+                if (ItemStack.isSameItemSameComponents(input, stack) && input.getCount() < input.getMaxStackSize()) {
+                    int moved = Math.min(stack.getCount(), input.getMaxStackSize() - input.getCount());
+                    if (!simulate) {
+                        input.grow(moved);
+                        setChanged();
+                        sync();
+                    }
+                    return moved == stack.getCount() ? ItemStack.EMPTY : stack.copyWithCount(stack.getCount() - moved);
+                }
+                return stack;
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (slot != 1 || amount <= 0 || output.isEmpty()) return ItemStack.EMPTY;
+                int take = Math.min(amount, output.getCount());
+                ItemStack res = output.copyWithCount(take);
+                if (!simulate) {
+                    output.shrink(take);
+                    setChanged();
+                    sync();
+                }
+                return res;
+            }
+
+            @Override
+            public int getSlotLimit(int slot) { return 64; }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) { return slot == 0 && !outputOnly; }
+        };
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, RunicFurnaceBlockEntity be) {
         if (!(level instanceof ServerLevel serverLevel)) return;
         be.tickCounter++;
@@ -92,7 +152,8 @@ public class RunicFurnaceBlockEntity extends AbstractAetherBlockEntity {
         if (recipeOpt.isEmpty()) return;
 
         ItemStack result = recipeOpt.get().value().getResultItem(serverLevel.registryAccess()).copy();
-        int yield = isRawOre(be.input) ? result.getCount() * 2 : result.getCount();
+        int yield = (AetherConfig.FURNACE_DOUBLE_ORES.get() && isRawOre(be.input))
+                ? result.getCount() * 2 : result.getCount();
         result.setCount(yield);
 
         if (!be.output.isEmpty() && (!ItemStack.isSameItemSameComponents(be.output, result)
